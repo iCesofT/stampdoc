@@ -5,7 +5,7 @@ let loading;
 export function loadCv() {
   loading ??= new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = '/vendor/opencv.js';
+    s.src = 'vendor/opencv.js';
     s.onload = async () => {
       try {
         let cv = window.cv;
