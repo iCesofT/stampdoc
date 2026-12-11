@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StampDoc</title>
+  <link rel="stylesheet" href="paleta.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>StampDoc</h1>
+    <nav>
+      <button data-tab="mark" class="active">Marcar</button>
+      <button data-tab="registry">Registro</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="mark">
+      <form id="mark-form">
+        <h2>1 · Imágenes</h2>
+        <div class="pickers">
+          <label class="button">Subir imágenes<input type="file" id="files" accept="image/*" multiple hidden></label>
+          <label class="button camera-only">Hacer foto<input type="file" id="camera" accept="image/*" capture="environment" hidden></label>
+        </div>
+        <div id="items" class="items"></div>
+        <h2>2 · Datos del envío</h2>
+        <input id="recipient" placeholder="Destinatario (ej. Concesionario AutoXYZ)" maxlength="200" required>
+        <input id="reason" placeholder="Motivo (ej. Solicitud de financiación)" maxlength="200" required>
+        <input id="wm-text" placeholder="Texto de la marca (ej. Solo financiación AutoXYZ)" maxlength="200" required>
+        <h2>3 · Tamaño de la marca</h2>
+        <div class="sizes">
+          <label><input type="radio" name="size" value="1"> 1<small>Muy pequeña</small></label>
+          <label><input type="radio" name="size" value="2"> 2<small>Pequeña</small></label>
+          <label><input type="radio" name="size" value="3" checked> 3<small>Media</small></label>
+          <label><input type="radio" name="size" value="4"> 4<small>Grande</small></label>
+          <label><input type="radio" name="size" value="5"> 5<small>Muy grande</small></label>
+        </div>
+        <h2>4 · Color del texto</h2>
+        <div class="colors">
+          <label><input type="radio" name="color" value="red" checked><i style="background:rgb(190,20,20)"></i>Rojo</label>
+          <label><input type="radio" name="color" value="blue"><i style="background:rgb(20,60,190)"></i>Azul</label>
+          <label><input type="radio" name="color" value="green"><i style="background:rgb(20,120,50)"></i>Verde</label>
+          <label><input type="radio" name="color" value="black"><i style="background:rgb(20,20,20)"></i>Negro</label>
+          <label><input type="radio" name="color" value="gray"><i style="background:rgb(110,110,110)"></i>Gris</label>
+        </div>
+        <button type="submit" id="generate">Generar y registrar</button>
+        <p id="web-note" class="subtitle" hidden>El registro se guarda solo en este navegador: si borras sus datos se pierde. Exporta el CSV para conservarlo.</p>
+        <button type="button" id="export-csv" hidden>Exportar CSV</button>
+        <p id="mark-status" role="status"></p>
+      </form>
+      <div>
+        <h2>Recorte</h2>
+        <p class="subtitle">Arrastra las esquinas para ajustarlas al documento.</p>
+        <canvas id="crop"></canvas>
+        <div class="crop-actions">
+          <button type="button" id="redetect">Detectar documento</button>
+          <button type="button" id="fullimg">Imagen completa</button>
+        </div>
+        <h2>Vista previa</h2>
+        <canvas id="preview"></canvas>
+        <div id="downloads"></div>
+      </div>
+    </section>
+
+    <section id="registry" hidden>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar por ID, destinatario o motivo">
+        <label>Por página
+          <select id="page-size"><option>5</option><option selected>10</option><option>20</option><option>50</option></select>
+        </label>
+        <a href="/api/envios.csv" class="button">Exportar CSV</a>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Fecha</th><th>Destinatario</th><th>Motivo</th><th>Imágenes</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="pager">
+        <button id="prev">←</button>
+        <span id="page-info"></span>
+        <button id="next">→</button>
+      </div>
+      <p id="registry-status" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

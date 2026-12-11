@@ -1,0 +1,60 @@
+:root {
+  /* Base */
+  --pizarra-violacea:     #2F2E4A;
+  --violeta-activo:       #3E3C5E;
+  --lavanda-niebla:       #B7B5CF;
+  --blanco-roto:          #F7F5F0;
+  --blanco:               #FFFFFF;
+  --arena:                #E6E2D8;
+  --grafito:              #18212B;
+  --gris-medio:           #5F6672;
+
+  /* Acentos */
+  --ambar:                #F28C28;
+  --ambar-hover:          #E07A16;
+  --verde-azulado:        #17777A;
+  --verde-azulado-hover:  #11605F;
+  --verde-azulado-claro:  #E3F1EF;
+  --verde-azulado-bruma:  #F0F7F6;
+
+  /* Estado */
+  --rojo:                 #B42318;
+
+  /* Uso: estructura */
+  --bg-app:               var(--blanco-roto);
+  --bg-superficie:        var(--blanco);
+  --borde:                var(--arena);
+  --texto:                var(--grafito);
+  --texto-secundario:     var(--gris-medio);
+
+  /* Uso: menú lateral */
+  --bg-sidebar:           var(--pizarra-violacea);
+  --bg-sidebar-activo:    var(--violeta-activo);
+  --sidebar-indicador:    var(--ambar);
+  --sidebar-texto:        var(--blanco);
+  --sidebar-texto-2:      var(--lavanda-niebla);
+
+  /* Uso: acción principal */
+  --btn-primario-bg:      var(--ambar);
+  --btn-primario-hover:   var(--ambar-hover);
+  --btn-primario-texto:   var(--grafito);
+  --tab-activa-indicador: var(--ambar);
+
+  /* Uso: interactivos secundarios */
+  --enlace:               var(--verde-azulado);
+  --enlace-hover:         var(--verde-azulado-hover);
+  --orden-activo:         var(--verde-azulado);
+  --icono-accion:         var(--verde-azulado);
+  --btn-secundario-texto: var(--verde-azulado);
+  --btn-secundario-borde: var(--arena);
+  --btn-secundario-hover-borde: var(--verde-azulado);
+  --btn-secundario-hover-bg:    var(--verde-azulado-claro);
+  --fila-hover:           var(--verde-azulado-bruma);
+  --paginacion-activa:    var(--verde-azulado);
+  --paginacion-inactiva:  var(--arena);
+  --foco:                 var(--verde-azulado);
+
+  /* Uso: destructivo */
+  --icono-borrar:         var(--gris-medio);
+  --icono-borrar-hover:   var(--rojo);
+}
